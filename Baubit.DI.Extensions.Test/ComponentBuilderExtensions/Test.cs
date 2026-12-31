@@ -1,6 +1,6 @@
 ﻿using Baubit.Configuration;
 using Baubit.DI;
-using FluentResults;
+using Baubit.Traceability;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Baubit.DI.Extensions.Test.ComponentBuilderExtensionsTests
@@ -96,12 +96,12 @@ namespace Baubit.DI.Extensions.Test.ComponentBuilderExtensionsTests
             Assert.True(componentResult.IsSuccess);
 
             // Act
-            var result = componentResult.Value.BuildServiceProvider();
+            var result = componentResult.Unwrap().BuildServiceProvider();
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.NotNull(result.Value);
-            var service = result.Value.GetService<ITestService>();
+            Assert.NotNull(result.Unwrap());
+            var service = result.Unwrap().GetService<ITestService>();
             Assert.NotNull(service);
             Assert.Equal("TestValue", service.GetValue());
         }
@@ -119,7 +119,7 @@ namespace Baubit.DI.Extensions.Test.ComponentBuilderExtensionsTests
 
             // Assert
             Assert.True(result.IsSuccess);
-            var service = result.Value.GetService<ITestService>();
+            var service = result.Unwrap().GetService<ITestService>();
             Assert.NotNull(service);
             Assert.Equal("ResultValue", service.GetValue());
         }
@@ -147,7 +147,7 @@ namespace Baubit.DI.Extensions.Test.ComponentBuilderExtensionsTests
 
             // Assert
             Assert.True(result.IsSuccess);
-            var service = result.Value.GetService<ITestService>();
+            var service = result.Unwrap().GetService<ITestService>();
             Assert.NotNull(service);
             Assert.Equal("BuilderValue", service.GetValue());
         }
