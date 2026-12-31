@@ -1,5 +1,5 @@
 ﻿using Baubit.Configuration;
-using FluentResults;
+using Baubit.Traceability;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;

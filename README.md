@@ -48,7 +48,7 @@ var result = ComponentBuilder.CreateNew()
 
 if (result.IsSuccess)
 {
-    IServiceProvider serviceProvider = result.Value;
+    IServiceProvider serviceProvider = result.Unwrap();
 }
 ```
 
